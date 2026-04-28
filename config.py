@@ -29,16 +29,7 @@ class Settings(BaseSettings):
 
     @property
     def mysql_url(self) -> str:
-        return str(
-            URL.create(
-                drivername="mysql+pymysql",
-                username=self.mysql_user,
-                password=self.mysql_password,
-                host=self.mysql_host,
-                port=self.mysql_port,
-                database=self.mysql_database,
-            )
-        )
+        return f"mysql+pymysql://{self.mysql_user}:{self.mysql_password}@localhost/{self.mysql_database}"
 
 
 @lru_cache(maxsize=1)

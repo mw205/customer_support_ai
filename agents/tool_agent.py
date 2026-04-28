@@ -13,6 +13,7 @@ from services.llm import get_chat_model
 
 
 def get_order_status(order_id: str, db: Session) -> str:
+    """Return the current order status and estimated delivery for an order ID."""
     order = get_order_by_order_id(db, order_id)
     if not order:
         return "Order not found in the order registry."
@@ -21,9 +22,11 @@ def get_order_status(order_id: str, db: Session) -> str:
 
 def build_tools(db: Session):
     def get_order_status_tool(order_id: str) -> str:
+        """Look up the status of an order using its order ID."""
         return get_order_status(order_id, db)
 
     def create_ticket(user_id: str, message: str) -> str:
+        """Create a human-support ticket for a user message."""
         ticket = create_ticket_record(db, user_id=user_id, message=message)
         return f"Ticket #{ticket.id} has been created and marked as open."
 
