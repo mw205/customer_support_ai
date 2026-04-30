@@ -1,0 +1,75 @@
+{
+  "name": "customer_support_tickets_email",
+  "nodes": [
+    {
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "7ae0b6a6-44fc-4aad-a8c2-4fac313a11c1",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2.1,
+      "position": [
+        0,
+        0
+      ],
+      "id": "06c60041-56cb-4252-8a08-e07fd280c30f",
+      "name": "Webhook",
+      "webhookId": "7ae0b6a6-44fc-4aad-a8c2-4fac313a11c1"
+    },
+    {
+      "parameters": {
+        "sendTo": "mw99746@gmail.com",
+        "subject": "Customer Ticket",
+        "message": "=New Support Escalation!\n\nTicket ID: {{ $json.body.ticket_id }}\nUser Email: {{ $json.body.user_email }}\n{{ $json.body.chat_history.slice(-1)[0].message }}",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.gmail",
+      "typeVersion": 2.2,
+      "position": [
+        528,
+        -16
+      ],
+      "id": "58b0f37a-085b-40c1-8347-430fdc2ed73a",
+      "name": "Send a message",
+      "webhookId": "edb4c25e-89e1-4d15-b3eb-302847f0b64c",
+      "credentials": {
+        "gmailOAuth2": {
+          "id": "CoGfluarclA3LIpp",
+          "name": "Gmail OAuth2 API"
+        }
+      }
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "Webhook": {
+      "main": [
+        [
+          {
+            "node": "Send a message",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Send a message": {
+      "main": [
+        []
+      ]
+    }
+  },
+  "active": true,
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate"
+  },
+  "versionId": "8c9a2d4e-9706-42a6-927e-55b204371aeb",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "3aac334c3ebe1e7614df6d9e8ec07c8e147b462873a149e584e5bf5a559b9fa7"
+  },
+  "id": "yFyPXcItUxOh0CQS",
+  "tags": []
+}
